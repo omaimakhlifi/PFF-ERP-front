@@ -1,0 +1,120 @@
+<!-- Chargement et erreurs -->
+<div *ngIf="isLoading">
+  <p>Chargement des bons de sortie...</p>
+</div>
+
+<div *ngIf="!isLoading && errorMessage">
+  <p class="text-danger">{{ errorMessage }}</p>
+</div>
+
+<!-- Liste des bons -->
+<div *ngIf="!isLoading && !errorMessage " class="col-xl-12">
+  <app-card cardTitle="Liste des bons de sortie" [options]="false" blockClass="table-border-style">
+
+    
+  <div class="d-flex gap-2 mb-4">
+
+  <!-- Champ de recherche avec icône flottante -->
+  <div class="position-relative flex-grow-1">
+    <i class="fas fa-search search-icon position-absolute top-50 start-0 translate-middle-y ps-3 text-secondary"></i>
+    <input type="text"
+           class="form-control ps-5 search-input"
+           placeholder="Rechercher par client ou référence..."
+           [(ngModel)]="filters.search"
+           (ngModelChange)="applyFilters()">
+  </div>
+
+  <!-- Bouton Ajouter -->
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-sm btn-primary px-4 shadow-sm"
+            (click)="openAddBonModal()">
+      <i class="fas fa-plus me-1"></i> Ajouter
+    </button>
+  </div>
+
+</div>
+
+
+
+    <!-- 📋 Tableau des bons de sortie -->
+    <div class="table-responsive">
+      <table class="table table-styling">
+        <thead>
+          <tr class="table-primary">
+            <th>#</th>
+            <th>Référence</th>
+            <th>Client</th>
+            <th>Commande </th>
+            
+            <th>Date création</th>
+            <th>Ajouté par </th>
+            <th>Validé</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr *ngFor="let bon of filteredBons; let i = index">
+            <th scope="row">{{ i + 1 }}</th>
+            <td>{{ bon.numero }}</td>
+            <td>{{ bon.commande?.client_name }}</td>
+            <td>{{ bon.commande?.ref }}</td>
+            <td>{{ bon.date_created | date: 'dd/MM/yyyy' }}</td>
+            <td>{{ bon.prepared_by?.username}}</td>
+            <td>
+              <span class="badge" [ngClass]="bon.validated ? 'bg-success' : 'bg-warning text-dark'">
+                {{ bon.validated ? 'Oui' : 'Non' }}
+              </span>
+            </td>
+            <td>
+              <div class="d-flex justify-content-end gap-2">
+                      <button class="btn btn-light-info btn-sm" 
+                              (click)="viewBonDetail(bon.id)"
+                              title="Détails">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="btn btn-light-warning btn-sm" 
+                              
+                              title="Modifier">
+                        <i class="fas fa-edit"></i>
+                      </button>
+                     <button class="btn btn-light-danger btn-sm" (click)="onDeleteBon(bon)">
+                        <i class="fas fa-trash"></i>
+                      </button>
+              </div>
+              
+              
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </app-card>
+</div>
+
+<!-- Aucun bon trouvé -->
+<div *ngIf="!isLoading && !errorMessage && bons.length === 0">
+  <p>Aucun bon de sortie trouvé.</p>
+</div>
+
+<!-- Modal de création/édition de bon de sortie -->
+<div *ngIf="showAddBonModal" class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-end p-2 pb-0 mb-0">
+        <button type="button" class="close" (click)="closeAddBonSortieModal()" aria-label="Close"
+                style="font-size: 2.5rem; background: none; border: none;">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <app-create-bon-sortie
+          [bonToEdit]="bonBeingEdited"
+          (bonSaved)="onBonSaved()"
+          (cancel)="closeAddBonSortieModal()">
+        </app-create-bon-sortie>
+      </div>
+    </div>
+  </div>
+</div>

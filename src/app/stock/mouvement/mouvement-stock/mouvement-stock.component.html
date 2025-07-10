@@ -1,0 +1,161 @@
+<!-- Indicateurs -->
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card p-3 shadow text-center border-0 rounded-4 bg-kpi-green ">
+      <h6 class="text-white-50 text-uppercase">Total entrées</h6>
+      <h3 class="text-white">{{ indicators.totalIn }}</h3>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 shadow text-center border-0 rounded-4 bg-gradient-danger">
+      <h6 class="text-white-50 text-uppercase">Total sorties</h6>
+      <h3 class="text-white">{{ indicators.totalOut }}</h3>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card p-3 shadow text-center border-0 rounded-4 bg-gradient-primary">
+      <h6 class="text-white-50 text-uppercase">Produits impactés</h6>
+      <h3 class="text-white">{{ indicators.uniqueProducts }}</h3>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow-sm p-4 rounded-4 mb-4">
+  <div class="row g-3 align-items-center">
+
+ 
+
+  <!-- Date range -->
+  <div class="col-12 col-md-3">
+    <label class="form-label fw-semibold mb-1">Période</label>
+    <div class="d-flex flex-column flex-md-row gap-2">
+      <input type="date" class="form-control"
+             [(ngModel)]="filters.startDate"
+             (ngModelChange)="applyFilters($event, 'startDate')">
+      <input type="date" class="form-control"
+             [(ngModel)]="filters.endDate"
+             (ngModelChange)="applyFilters($event, 'endDate')">
+    </div>
+  </div>
+
+  <!-- Espace entre date et catégorie uniquement sur md et + -->
+  <div class="d-none d-md-block col-md-1"></div>
+
+  <!-- Catégorie -->
+  <div class="col-12 col-md-2">
+    <label class="form-label fw-semibold mb-1">Catégorie</label>
+    <select class="form-select"
+            [(ngModel)]="filters.category"
+            (ngModelChange)="applyFilters($event, 'category')">
+      <option value="">Toutes</option>
+      <option *ngFor="let cat of categories" [value]="cat.nom?.toLowerCase()">{{ cat.nom }}</option>
+    </select>
+
+</div>
+
+    <!-- Type -->
+    <div class="col-12 col-md-2">
+      <label class="form-label fw-semibold mb-1">Type</label>
+      <select class="form-select"
+              [(ngModel)]="filters.type"
+              (ngModelChange)="applyFilters($event, 'type')">
+        <option value="">Tous</option>
+        <option value="in">Entrée</option>
+        <option value="out">Sortie</option>
+      </select>
+    </div>
+
+    <!-- Recherche -->
+    <div class="col-12 col-md-4">
+      <label class="form-label fw-semibold mb-1">Produit ou référence</label>
+      <input type="text" class="form-control"
+             placeholder="Recherche..."
+             [(ngModel)]="filters.search"
+             (ngModelChange)="applyFilters($event, 'search')">
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Tableau -->
+<div class="container-fluid py-4">
+  <div class="card shadow-sm rounded-4">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light text-uppercase small">
+            <tr>
+              <th class="text-nowrap">Date</th>
+              <th class="text-nowrap">Produit</th>
+              <th class="text-nowrap">Catégorie</th>
+              <th class="text-nowrap">Type</th>
+              <th class="text-nowrap">Avant</th>
+              <th class="text-nowrap">Quantité</th>
+              <th class="text-nowrap">Après</th>
+              <th class="text-nowrap">Référence</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (mouvement of paginatedMouvements(); track mouvement.id) {
+              <tr>
+                <td>{{ mouvement.created_at | date:'shortDate' }}</td>
+
+                <td>
+                  <a (click)="goToStockCard(mouvement.product.id)" class="text-primary text-decoration-underline fw-bold cursor-pointer">
+                    {{ mouvement.product.sku }}
+                  </a>
+                </td>
+
+                <td>{{ mouvement.product.category_detail.nom || '-' }}</td>
+
+                <td>
+                  <span class="badge rounded-pill px-3 py-2 text-uppercase" [ngClass]="badgeClass(mouvement.movement_type)">
+                    {{ mouvement.movement_type }}
+                  </span>
+                </td>
+
+                <td>{{ mouvement.stock_before || '-' }}</td>
+
+                <td class="fw-semibold">
+                  <span [ngClass]="{'text-success': mouvement.movement_type === 'IN', 'text-danger': mouvement.movement_type === 'OUT'}">
+                    {{ mouvement.movement_type === 'IN' ? '+' : '-' }}{{ mouvement.quantity }}
+                  </span>
+                </td>
+
+                <td>{{ mouvement.stock_after || '-' }}</td>
+
+                <td>{{ mouvement.reference || '-' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <nav aria-label="Pagination" class="mt-4">
+    <ul class="pagination justify-content-center">
+      <li class="page-item" [class.disabled]="currentPage === 1">
+        <a class="page-link rounded-pill" href="javascript:" (click)="changePage(currentPage - 1)">
+          &laquo;
+        </a>
+      </li>
+
+      @for (page of totalPages; track page) {
+        <li class="page-item" [class.active]="currentPage === page">
+          <a class="page-link rounded-pill" href="javascript:" (click)="changePage(page)">
+            {{ page }}
+          </a>
+        </li>
+      }
+
+      <li class="page-item" [class.disabled]="currentPage === totalPages.length">
+        <a class="page-link rounded-pill" href="javascript:" (click)="changePage(currentPage + 1)">
+          &raquo;
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>

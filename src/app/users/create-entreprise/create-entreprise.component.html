@@ -1,0 +1,130 @@
+<form [formGroup]="entrepriseForm" (ngSubmit)="onSubmit()" class="needs-validation" novalidate>
+  <div class="row g-3">
+    <!-- Colonne principale pour les infos générales -->
+    <div class="col-md-6">
+      <!-- Nom -->
+      <div class="mb-3">
+        <label for="nom" class="form-label">Nom de l'entreprise *</label>
+        <input type="text" 
+               class="form-control" 
+               id="nom" 
+               formControlName="nom"
+               [ngClass]="{'is-invalid': entrepriseForm.get('nom')?.invalid && entrepriseForm.get('nom')?.touched}">
+        <div class="invalid-feedback">
+          Ce champ est obligatoire
+        </div>
+      </div>
+
+      <!-- Adresse -->
+      <div class="mb-3">
+        <label for="adresse" class="form-label">Adresse *</label>
+        <input class="form-control"
+                  id="adresse"
+                  rows="2"
+                  placeholder="Adresse complète"
+                  formControlName="adresse"
+                  [ngClass]="{'is-invalid': entrepriseForm.get('adresse')?.invalid && entrepriseForm.get('adresse')?.touched}">
+        <div class="invalid-feedback">
+          Ce champ est obligatoire
+        </div>
+      </div>
+
+      <!-- Téléphone -->
+      <div class="mb-3">
+        <label for="telephone" class="form-label">Téléphone *</label>
+        <input type="tel" 
+               class="form-control" 
+               id="telephone"
+               placeholder="+216 00 000 000"
+               formControlName="telephone"
+               [ngClass]="{'is-invalid': entrepriseForm.get('telephone')?.invalid && entrepriseForm.get('telephone')?.touched}">
+        <div class="invalid-feedback">
+          Ce champ est obligatoire
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="mb-3">
+        <label for="email" class="form-label">Email *</label>
+        <input type="email" 
+               class="form-control" 
+               id="email"
+               placeholder="contact@entreprise.com"
+               formControlName="email"
+               [ngClass]="{'is-invalid': entrepriseForm.get('email')?.invalid && entrepriseForm.get('email')?.touched}">
+        <div class="invalid-feedback">
+          Email invalide ou manquant
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne secondaire pour les infos spécifiques -->
+    <div class="col-md-6">
+      <!-- Site Web -->
+      <div class="mb-3">
+        <label for="site_web" class="form-label">Site Web *</label>
+        <input type="url" 
+               class="form-control" 
+               id="site_web"
+               placeholder="https://www.entreprise.com"
+               formControlName="site_web"
+               [ngClass]="{'is-invalid': entrepriseForm.get('site_web')?.invalid && entrepriseForm.get('site_web')?.touched}">
+        <div class="invalid-feedback">
+          Ce champ est obligatoire
+        </div>
+      </div>
+
+      <!-- Matricule fiscale -->
+      <div class="mb-3">
+        <label for="matricule_fiscale" class="form-label">Matricule fiscale *</label>
+        <input type="text" 
+               class="form-control" 
+               id="matricule_fiscale"
+               placeholder="Ex : MF123456789"
+               formControlName="matricule_fiscale"
+               [ngClass]="{'is-invalid': entrepriseForm.get('matricule_fiscale')?.invalid && entrepriseForm.get('matricule_fiscale')?.touched}">
+        <div class="invalid-feedback">
+          Ce champ est obligatoire
+        </div>
+      </div>
+
+     <!-- Logo -->
+        <div class="mb-3">
+        <label for="logo" class="form-label">Logo *</label>
+        <input type="file" 
+                accept="image/*"
+                class="form-control" 
+                id="logo"
+                (change)="onLogoSelected($event)"
+                enctype="multipart/form-data"
+                [ngClass]="{'is-invalid': entrepriseForm.get('logo')?.invalid && entrepriseForm.get('logo')?.touched}">
+        <div class="invalid-feedback">
+            Logo obligatoire
+        </div>
+        </div>
+
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control"
+                  id="description"
+                  rows="3"
+                  placeholder="Description de l'entreprise..."
+                  formControlName="description"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutons -->
+  <div class="d-flex justify-content-end gap-3 mt-4">
+    <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+      <i class="fas fa-times me-2"></i>Annuler
+    </button>
+    <button type="submit" class="btn btn-primary" [disabled]="entrepriseForm.invalid || isLoading">
+      <i class="fas fa-save me-2"></i>
+      <span *ngIf="!isLoading">Enregistrer</span>
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"></span>
+    </button>
+  </div>
+</form>

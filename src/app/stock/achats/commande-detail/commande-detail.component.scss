@@ -1,0 +1,34 @@
+/* Ajoutez dans votre fichier CSS */
+.bg-primary-gradient {
+  background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+}
+
+.bg-soft-light {
+  background-color: #f8fafc;
+}
+
+.bg-light-primary {
+  background-color: rgba(255,255,255,0.2);
+  color: white;
+  border: none;
+}
+
+.bg-light-primary:hover {
+  background-color: rgba(255,255,255,0.3);
+}
+
+.btn-outline-secondary {
+  border-color: #dee2e6;
+}
+
+.border-dashed {
+  border-style: dashed !important;
+}
+
+.text-primary-soft {
+  color: rgba(58, 123, 213, 0.8);
+}
+
+.bg-primary-soft {
+  background-color: rgba(58, 123, 213, 0.1);
+}

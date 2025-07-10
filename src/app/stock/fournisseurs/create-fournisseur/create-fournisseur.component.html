@@ -1,0 +1,53 @@
+<form [formGroup]="fournisseurForm" (ngSubmit)="onSubmit()">
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label class="form-label">Nom du fournisseur</label>
+      <input type="text" class="form-control" formControlName="nom" placeholder="Ex : Société ABC">
+      <div *ngIf="fournisseurForm.get('nom')?.invalid && fournisseurForm.get('nom')?.touched" class="text-danger small">
+        Nom du fournisseur requis.
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Matricule fiscale</label>
+      <input type="text" class="form-control" formControlName="matricule_fiscale" placeholder="Ex : MF123456">
+      <div *ngIf="fournisseurForm.get('matricule_fiscale')?.invalid && fournisseurForm.get('matricule_fiscale')?.touched" class="text-danger small">
+        Matricule fiscale requis.
+      </div>
+    </div>
+  </div>
+
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label class="form-label">Adresse</label>
+      <input type="text" class="form-control" formControlName="adresse" placeholder="Ex : 12 Rue des Lilas, Tunis">
+      <div *ngIf="fournisseurForm.get('adresse')?.invalid && fournisseurForm.get('adresse')?.touched" class="text-danger small">
+        Adresse requise.
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Téléphone</label>
+      <input type="text" class="form-control" formControlName="telephone" placeholder="Ex : +216 20 123 456">
+      <div *ngIf="fournisseurForm.get('telephone')?.invalid && fournisseurForm.get('telephone')?.touched" class="text-danger small">
+        Téléphone requis.
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" formControlName="email" placeholder="Ex : contact@fournisseur.com">
+      <div *ngIf="fournisseurForm.get('email')?.invalid && fournisseurForm.get('email')?.touched" class="text-danger small">
+        Email valide requis.
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎯 Boutons d'action -->
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <button type="button" class="btn btn-light-secondary" (click)="onCancel()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="isLoading || fournisseurForm.invalid">
+      {{ isLoading ? 'Enregistrement...' : (fournisseurToEdit ? 'Modifier' : 'Enregistrer') }}
+    </button>
+  </div>
+</form>

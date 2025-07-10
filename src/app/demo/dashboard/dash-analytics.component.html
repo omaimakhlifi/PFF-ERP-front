@@ -1,0 +1,231 @@
+<!-- SECTION KPI GLOBAUX (Entrées + Sorties) -->
+<section class="kpi-section mb-5">
+  
+  <div class="container-sm d-flex flex-wrap justify-content-center gap-4" style="max-width: 1500px;">
+    <!-- Total Entrées -->
+    <div class="kpi-card text-white d-flex flex-column justify-content-between p-4 shadow bg-kpi-blue">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="kpi-title fw-bold mb-0">Total Entrées</h6>
+        <i class="fas fa-sign-in-alt fa-lg"></i>
+      </div>
+      <div class="kpi-number fw-bold fs-3">{{ entryTotal }}</div>
+    </div>
+    <!-- Valeur Entrées -->
+    <div class="kpi-card text-white d-flex flex-column justify-content-between p-4 shadow bg-kpi-green">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="kpi-title fw-bold mb-0">Valeur Entrées</h6>
+        <i class="fas fa-euro-sign fa-lg"></i>
+      </div>
+      <div class="kpi-number fw-bold fs-3">{{ entryValue }}</div>
+    </div>
+    <!-- Total Sorties -->
+    <div class="kpi-card text-white d-flex flex-column justify-content-between p-4 shadow bg-kpi-orange">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="kpi-title fw-bold mb-0">Total Sorties</h6>
+        <i class="fas fa-sign-out-alt fa-lg"></i>
+      </div>
+      <div class="kpi-number fw-bold fs-3">{{ exitTotal }}</div>
+    </div>
+    <!-- Valeur Sorties -->
+    <div class="kpi-card text-white d-flex flex-column justify-content-between p-4 shadow bg-kpi-red">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="kpi-title fw-bold mb-0">Valeur Sorties</h6>
+        <i class="fas fa-euro-sign fa-lg"></i>
+      </div>
+      <div class="kpi-number fw-bold fs-3">{{ exitValue }}</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- SECTION GRAPHIQUES DES ENTRÉES -->
+<section class="charts-section mb-5">
+  <div class="row g-4">
+    <div class="col-xl-6 col-md-12">
+      <div class="graph-card bg-white p-3 shadow-sm">
+        <h6 class="fw-bold mb-3 text-primary">Total des entrées par mois</h6>
+        <apx-chart
+          *ngIf="barChartData?.[0]?.data?.length"
+          [series]="[{ name: 'Entrées', data: barChartData[0].data }]"
+          [chart]="{ type: 'bar', height: 250, toolbar: { show: false } }"
+          [plotOptions]="plotOptionsVertical"
+          [xaxis]="{
+            categories: chartLabels,
+            labels: { rotate: -30, style: { fontSize: '12px', colors: '#6b7280' } }
+          }"
+          [yaxis]="{ labels: { style: { fontSize: '12px', colors: '#6b7280' } } }"
+          [colors]="['#59c0e6']"
+          [grid]="{ show: true, borderColor: '#e5e7eb', strokeDashArray: 2 }"
+          [legend]="{ show: false }"
+          [dataLabels]="{ enabled: true }">
+        </apx-chart>
+      </div>
+    </div>
+
+    <div class="col-xl-6 col-md-12">
+      <div class="graph-card bg-white p-3 shadow-sm">
+        <h6 class="fw-bold mb-3 text-primary">Valeurs des entrées par mois</h6>
+        <apx-chart
+          *ngIf="lineChartData?.[0]?.data?.length"
+          [series]="[{ name: 'Valeur', data: lineChartData[0].data }]"
+          [chart]="{ type: 'area', height: 250, toolbar: { show: false } }"
+          [stroke]="{ curve: 'smooth', width: 3 }"
+          [markers]="{
+            size: 5,
+            colors: ['#da8b8b'],
+            strokeColors: '#fff',
+            strokeWidth: 2,
+            hover: { size: 7 }
+          }"
+          [fill]="{
+            type: 'gradient',
+            gradient: {
+              shade: 'light',
+              type: 'vertical',
+              shadeIntensity: 0.5,
+              gradientToColors: ['#ffffff'],
+              inverseColors: false,
+              opacityFrom: 0.3,
+              opacityTo: 0,
+              stops: [0, 100]
+            }
+          }"
+          [xaxis]="{
+            categories: chartLabels,
+            labels: { rotate: -30, style: { fontSize: '12px', colors: '#6b7280' } }
+          }"
+          [yaxis]="{ labels: { style: { fontSize: '12px', colors: '#6b7280' } }, min: 0 }"
+          [colors]="['#43d3a3']"
+          [grid]="{ show: true, borderColor: '#e5e7eb', strokeDashArray: 2 }"
+          [legend]="{ show: false }"
+          [dataLabels]="{ enabled: true, formatter: formatValue }">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="charts-section mb-5">
+  <div class="row g-4">
+    <div class="col-xl-6 col-md-12" *ngIf="sortieBonChartData?.[0]?.data?.length">
+      <div class="graph-card bg-white p-3 shadow-sm">
+        <h6 class="fw-bold mb-3 text-primary">Total des sorties par mois</h6>
+        <apx-chart
+          [series]="[{ name: 'Sorties', data: sortieBonChartData[0].data }]"
+          [chart]="{ type: 'bar', height: 250, toolbar: { show: false } }"
+          [plotOptions]="plotOptionsVertical"
+          [xaxis]="{
+            categories: sortieBonChartLabels,
+            labels: { rotate: -30, style: { fontSize: '12px', colors: '#6b7280' } }
+          }"
+          [yaxis]="{ labels: { style: { fontSize: '12px', colors: '#6b7280' } }, min: 0 }"
+          [colors]="['#aa3b3b']"
+          [grid]="{ show: true, borderColor: '#e5e7eb', strokeDashArray: 2 }"
+          [legend]="{ show: false }"
+          [dataLabels]="{ enabled: true }">
+        </apx-chart>
+      </div>
+    </div>
+
+    <div class="col-xl-6 col-md-12" *ngIf="sortieChartData?.[0]?.data?.length">
+      <div class="graph-card bg-white p-3 shadow-sm">
+        <h6 class="fw-bold mb-3 text-primary">Valeurs des sorties par mois</h6>
+        <apx-chart
+          [series]="[{ name: 'Valeur', data: sortieChartData[0].data }]"
+          [chart]="{ type: 'area', height: 250, toolbar: { show: false } }"
+          [stroke]="{ curve: 'smooth', width: 3 }"
+          [markers]="{
+            size: 5, colors: ['#da8b8b'], strokeColors: '#fff', strokeWidth: 2, hover: { size: 7 }
+          }"
+          [fill]="{
+            type: 'gradient',
+            gradient: {
+              shade: 'light', type: 'vertical', shadeIntensity: 0.5,
+              gradientToColors: ['#da8b8b'], inverseColors: false,
+              opacityFrom: 0.3, opacityTo: 0, stops: [0, 100]
+            }
+          }"
+          [xaxis]="{
+            categories: sortieChartLabels,
+            labels: { rotate: -30, style: { fontSize: '12px', colors: '#6b7280' } }
+          }"
+          [yaxis]="{ labels: { style: { fontSize: '12px', colors: '#6b7280' } }, min: 0 }"
+          [colors]="['#f97316']"
+          [grid]="{ show: true, borderColor: '#e5e7eb', strokeDashArray: 2 }"
+          [legend]="{ show: false }"
+          [dataLabels]="{ enabled: true, formatter: formatValue }">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="charts-section mb-5" *ngIf="topProducts?.length || slowProducts?.length">
+  <div class="row g-4 justify-content-center">
+    <!-- Top produits vendus -->
+    <div class="col-xl-6 col-md-12" *ngIf="topProducts?.length">
+      <div class="graph-card p-4 shadow-sm h-100 rounded-4" style="background-color: #f9fafb; max-width: 600px; margin: 0 auto;">
+        <h6 class="fw-bold mb-4" style="color: #6366F1;"> Top produits vendus</h6>
+        <apx-chart
+          [series]="[{ name: 'Valeur', data: topProductsValues }]"
+          [chart]="{ type: 'bar', height: 220, toolbar: { show: false } }"
+          [plotOptions]="{
+            bar: { horizontal: true, barHeight: '35%', borderRadius: 8 }
+          }"
+          [xaxis]="{
+            categories: topProductsLabels,
+            labels: { show: false },
+            axisBorder: { show: false },
+            axisTicks: { show: false }
+          }"
+          [yaxis]="{
+            labels: { show: true, style: { fontSize: '14px', colors: '#374151' } },
+            axisBorder: { show: false },
+            axisTicks: { show: false }
+          }"
+          [grid]="{ show: false }"
+          [colors]="['#5373b9']" 
+          [dataLabels]="{
+            enabled: true,
+            formatter: formatValue,
+            offsetX: 10,
+            style: { colors: ['#1E293B'], fontWeight: 700 }
+          }"
+          [legend]="{ show: false }">
+        </apx-chart>
+      </div>
+    </div>
+
+    <!-- Produits à écoulement lent -->
+    <div class="col-xl-6 col-md-12" *ngIf="slowProducts?.length">
+      <div class="graph-card p-4 shadow-sm h-100 rounded-4" style="background-color: #f9fafb; max-width: 600px; margin: 0 auto;">
+        <h6 class="fw-bold mb-4" style="color: #ed8e57;">Produits à écoulement lent</h6>
+        <apx-chart
+          [series]="[{ name: 'Quantité', data: slowProductsQuantities }]"
+          [chart]="{ type: 'bar', height: 220, toolbar: { show: false } }"
+          [plotOptions]="{
+            bar: { horizontal: true, barHeight: '35%', borderRadius: 8 }
+          }"
+          [xaxis]="{
+            categories: slowProductsLabels,
+            labels: { show: false },
+            axisBorder: { show: false },
+            axisTicks: { show: false }
+          }"
+          [yaxis]="{
+            labels: { show: true, style: { fontSize: '14px', colors: '#374151' } },
+            axisBorder: { show: false },
+            axisTicks: { show: false }
+          }"
+          [grid]="{ show: false }"
+          [colors]="['#ed8e57']" 
+          [dataLabels]="{
+            enabled: true,
+            offsetX: 10,
+            style: { colors: ['#1E293B'], fontWeight: 700 }
+          }"
+          [legend]="{ show: false }">
+        </apx-chart>
+      </div>
+    </div>
+  </div>
+</section>

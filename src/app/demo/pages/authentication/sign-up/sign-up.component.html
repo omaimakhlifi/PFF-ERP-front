@@ -1,0 +1,90 @@
+<form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+  <div class="auth-wrapper">
+    <div class="auth-content">
+      <div class="card">
+        <div class="row align-items-center text-center">
+          <div class="col-md-12">
+            <div class="card-body">
+              <img src="assets/images/logo-dark.png" alt="logo" class="img-fluid mb-4" />
+              <h4 class="mb-3 f-w-400">Sign up</h4>
+
+              <!-- Username -->
+              <div class="input-group mb-3">
+                <span class="input-group-text"><i class="feather icon-user"></i></span>
+                <input type="text" class="form-control" placeholder="Username"
+                       formControlName="username" />
+              </div>
+              <div *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.invalid" class="text-danger mb-2">
+                Le nom d'utilisateur est requis.
+              </div>
+
+              <!-- Email -->
+              <div class="input-group mb-3">
+                <span class="input-group-text"><i class="feather icon-mail"></i></span>
+                <input type="email" class="form-control" placeholder="Email address"
+                       formControlName="email" />
+              </div>
+              <div *ngIf="signupForm.get('email')?.touched && signupForm.get('email')?.invalid" class="text-danger mb-2">
+                Adresse email invalide.
+              </div>
+
+              <!-- Password -->
+              <div class="input-group mb-4">
+                <span class="input-group-text"><i class="feather icon-lock"></i></span>
+                <input type="password" class="form-control" placeholder="Password"
+                       formControlName="password" />
+              </div>
+              <div *ngIf="signupForm.get('password')?.touched && signupForm.get('password')?.invalid" class="text-danger mb-2">
+                Le mot de passe doit contenir au moins 8 caractères, avec lettres et chiffres.
+              </div>
+
+              <!-- Phone Number -->
+              <div class="input-group mb-3">
+                <span class="input-group-text"><i class="feather icon-phone"></i></span>
+                <input type="tel" class="form-control" placeholder="Phone Number"
+                       formControlName="phone_number" />
+              </div>
+              <div *ngIf="signupForm.get('phone_number')?.touched && signupForm.get('phone_number')?.invalid" class="text-danger mb-2">
+                Numéro de téléphone invalide.
+              </div>
+
+              <!-- Birth Date -->
+              <div class="input-group mb-3">
+                <span class="input-group-text"><i class="feather icon-calendar"></i></span>
+                <input type="date" class="form-control"
+                       [max]="today"
+                       min="1900-01-01"
+                       formControlName="birth_date" />
+              </div>
+              <div *ngIf="signupForm.get('birth_date')?.touched && signupForm.get('birth_date')?.invalid" class="text-danger mb-2">
+                La date de naissance est invalide.
+              </div>
+
+              <!-- Newsletter -->
+              <div class="form-group text-start mt-2">
+                <div class="checkbox checkbox-primary d-inline">
+                  <input type="checkbox" id="checkbox-fill-2" formControlName="newsletter" />
+                  <label for="checkbox-fill-2" class="cr">
+                    Send me the <a href="javascript:">Newsletter</a> weekly.
+                  </label>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="d-grid">
+                <button class="btn btn-primary btn-block mb-4" type="submit">
+                  Sign up
+                </button>
+              </div>
+
+              <p class="mb-2">
+                Already have an account?
+                <a [routerLink]="['/auth/signin']" class="f-w-400">Signin</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

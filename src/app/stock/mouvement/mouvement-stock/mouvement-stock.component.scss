@@ -1,0 +1,63 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  background-color: #f8f9fc;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.container h1 {
+  font-size: 2.2rem;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #333;
+}
+.search-container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto; /* centrer */
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 20px 12px 50px; /* espace à gauche pour l'icône */
+  border-radius: 999px; /* effet pill */
+  border: 1px solid #e0e0e0;
+  background-color: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #7e3af2; /* couleur d'accent de ton dashboard */
+  box-shadow: 0 0 0 4px rgba(126, 58, 242, 0.1); /* halo léger */
+}
+
+.search-icon {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af; /* gris clair */
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+.bg-kpi-green { background: linear-gradient(to right, #218838, #218838); }
+.bg-gradient-danger { background: linear-gradient(to right, #dc3545, #c82333); }
+.bg-gradient-primary { background: linear-gradient(to right, #007bff, #0069d9); }
+.table-hover tbody tr:hover {
+  background-color: #f9fafb; /* gris très clair */
+}
+
+.table th, .table td {
+  vertical-align: middle;
+  padding: 0.75rem 1rem;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}

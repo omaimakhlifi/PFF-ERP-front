@@ -1,0 +1,72 @@
+<app-card cardTitle="Liste des catégories" [options]="false" blockClass="table-border-style">
+  <div class="main-content">
+    <div class="main-container">
+
+      <!-- 🔵 Bouton Ajouter -->
+      <div class="d-flex justify-content-end mb-3">
+        <button class="btn btn-primary" (click)="openForm()">
+          <i class="fas fa-plus me-2"></i>Ajouter
+        </button>
+      </div>
+
+      <!-- 🟢 Modal du formulaire d'ajout -->
+      <div class="modal fade show" tabindex="-1" [ngClass]="{'d-block': showForm}" *ngIf="showForm">
+        <div class="modal-dialog">
+          <div class="modal-content p-4">
+            <div class="modal-header">
+              <h5 class="modal-title">Nouvelle catégorie</h5>
+              <button type="button" class="btn-close" aria-label="Close" (click)="closeForm()"></button>
+            </div>
+
+            <div class="modal-body">
+
+              <div class="mb-3">
+                <label for="newCatName" class="form-label">Nom de la catégorie</label>
+                <input id="newCatName" type="text" class="form-control" [(ngModel)]="newCat.nom">
+              </div>
+
+              <div class="mb-3">
+                <label for="newCatDesc" class="form-label">Description (optionnelle)</label>
+                <textarea id="newCatDesc" class="form-control" rows="2" [(ngModel)]="newCat.description"></textarea>
+              </div>
+
+              <div class="mb-3">
+                <label for="parentSelect" class="form-label">Catégorie parente (laisser vide pour créer en racine)</label>
+                <select id="parentSelect" class="form-select" [(ngModel)]="newCat.parent">
+                  <option [ngValue]="null">Aucune (racine)</option>
+                  <option *ngFor="let cat of allCategories" [ngValue]="cat.id">
+                    {{ cat.libelle }}
+                  </option>
+                </select>
+              </div>
+
+            </div>
+
+            <div class="modal-footer d-flex justify-content-end gap-2">
+              <button class="btn btn-secondary" (click)="closeForm()">Annuler</button>
+              <button class="btn btn-success" (click)="onSubmitNewCat()">
+                <i class="fas fa-check me-2"></i>Créer
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 🟠 Liste des catégories existantes -->
+      <div class="categories-grid mt-4">
+        @for (cat of categories; track cat.id) {
+          <div class="category-item">
+            <app-categorie-card
+              [categorie]="cat"
+              [level]="0"
+              (editCategorie)="onEditCategorie($event)"
+              (deleteCategorie)="onDeleteCategorie($event)"
+            />
+          </div>
+        }
+      </div>
+
+    </div>
+  </div>
+</app-card>

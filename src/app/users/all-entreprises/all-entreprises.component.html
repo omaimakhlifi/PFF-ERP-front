@@ -1,0 +1,87 @@
+<div class="col-xl-12">
+  <div>
+    <app-card cardTitle="Liste entrprises" [options]="false" blockClass="table-border-style">
+      <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <button type="button" class="btn btn-primary shadow-sm" (click)="openAddEntrepriseModal()"> Ajouter</button>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-styling">
+          <thead>
+            <tr class="table-primary">
+              <th>ID</th>
+                <th>Nom </th>
+                    <th>Matricule </th>
+                    <th>Email</th>
+                    <th>Adresse</th>
+                    <th>Téléphone</th>
+                    <th>Logo </th>
+                    <th>Déscription </th>
+                    <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entreprise of entreprises; track entreprise.id; let i = $index) {
+              <tr>
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ entreprise.nom }}</td>
+                <td>{{ entreprise.matricule_fiscale }}</td>
+                <td>{{ entreprise.email}}</td>
+                <td>{{ entreprise.adresse }}</td>
+                <td>{{ entreprise.telephone }}</td>
+                <td>
+                    <img *ngIf="entreprise.logo" 
+                        [src]="getLogoUrl(entreprise.logo)" 
+                        alt="Logo de l'entreprise" 
+                        class="img-thumbnail" 
+                        style="max-height: 50px; max-width: 50px;">
+                </td>
+
+
+                <td>{{ entreprise.description}}</td>
+                
+                <td>
+                  <div class="btn-group btn-group-sm" role="group">
+                    <button type="button" class="btn btn-primary" (click)="onEditEntreprise(entreprise)">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button type="button" class="btn btn-danger" (click)="onDeleteEntreprise(entreprise)">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+
+    </app-card>
+  </div>
+</div>
+
+@if (showAddEntrepriseModal) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+
+        <div class="modal-header d-flex justify-content-end p-2 pb-0 mb-0">
+          <button type="button" class="close" (click)="closeAddEntrepriseModal()" aria-label="Close"
+            style="font-size: 2.5rem; background: none; border: none;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <app-create-entreprise
+            [entrepriseToEdit]="entrepriseBeingEdited"
+            (entrepriseSaved)="onEntrepriseSaved()"
+            (cancel)="closeAddEntrepriseModal()">
+          </app-create-entreprise>
+        </div>
+
+      </div>
+    </div>
+  </div>
+}

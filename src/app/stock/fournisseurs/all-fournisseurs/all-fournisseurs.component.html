@@ -1,0 +1,112 @@
+@if (isLoading) {
+  <p>Chargement des fournisseurS...</p>
+}
+
+@if (!isLoading && errorMessage) {
+  <p class="text-danger">{{ errorMessage }}</p>
+}
+
+@if (!isLoading && !errorMessage && fournisseurs.length > 0) {
+  <div class="col-xl-12">
+    <app-card cardTitle="Liste des fournisseurs" [options]="false" blockClass="table-border-style">
+
+  <div class="d-flex gap-2 mb-4">
+
+  <div class="position-relative flex-grow-1">
+    <i class="fas fa-search search-icon"></i>
+    <input type="text"
+           class="form-control ps-5 search-input"
+           placeholder="Rechercher un fournisseur par nom..."
+           [(ngModel)]="searchTerm"
+           (ngModelChange)="onSearchChange()">
+  </div>
+
+  <!-- Bouton Ajouter -->
+  <div class="d-flex gap-2">
+    <button type="button" class="btn btn-primary btn-sm px-4 shadow-sm"
+            (click)="openAddFournisseurModal()">
+      <i class="fas fa-plus me-1"></i> Ajouter
+    </button>
+  </div>
+
+</div>
+
+
+
+
+
+    
+
+
+
+
+      <!-- 📋 Tableau -->
+      <div class="table-responsive">
+        <table class="table table-styling">
+          <thead>
+            <tr class="table-primary">
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Matricule</th>
+              <th>Adresse</th>
+              <th>Téléphone</th>
+              <th>Adresse</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (f of fournisseurs; track f.id; let i = $index) {
+              <tr>
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ f.nom }}</td>
+                <td>{{ f.matricule_fiscale}}</td>
+                <td>{{ f.adresse }}</td>
+                <td>{{f.telephone}}</td>
+                <td>{{ f.email }}</td>
+                <td>
+                  <button class="btn btn-light-info btn-sm me-1" (click)="viewFournisseurDetail(f.id)">
+                    <i class="fas fa-list"></i>
+                  </button>
+                  <button class="btn btn-light-warning btn-sm me-1" (click)="onEditFournisseur(f)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-light-danger btn-sm" (click)="onDeleteFournisseur(f)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-card>
+  </div>
+}
+
+@if (!isLoading && !errorMessage && fournisseurs.length === 0) {
+  <p>Aucun fournisseur trouvé.</p>
+}
+
+<!-- Modal pour créer un bon d’entrée -->
+@if (showAddFournisseurModal) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header d-flex justify-content-end p-2 pb-0 mb-0">
+          <button type="button" class="close" (click)="closeAddFournisseurModal()" aria-label="Close"
+                  style="font-size: 2.5rem; background: none; border: none;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <app-create-fournisseur
+            [fournisseurToEdit]="fournisseurBeingEdited"
+            (fournisseurSaved)="onFournisseurSaved()"
+            (cancel)="closeAddFournisseurModal()">
+          </app-create-fournisseur>
+        </div>
+      </div>
+    </div>
+  </div>
+}

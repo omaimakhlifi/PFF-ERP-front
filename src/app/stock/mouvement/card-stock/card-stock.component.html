@@ -1,0 +1,152 @@
+<div *ngIf="stockCard" class="container mb-5">
+  <div class="card shadow-sm border-0">
+    
+<div class="header-stock bg-light rounded-top px-3 py-3 shadow-sm">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <div class="text-nowrap">
+      <h1 class="fs-5 fw-bold mb-0 text-dark d-inline">Fiche de stock de produit :  </h1>
+      <span class="fs-5 fw-bold text-muted d-inline ms-1">{{ stockCard.product.sku }}</span>
+    </div>
+    <span class="badge fw-semibold px-3 py-2 rounded-pill fs-6"
+      [ngClass]="{
+        'bg-success': stockCard.product.stock_status === 'in_stock',
+        'bg-warning text-dark': stockCard.product.stock_status === 'reorder_level',
+        'bg-danger': stockCard.product.stock_status === 'critical_stock'
+      }">
+      {{ stockCard.product.stock_status === 'in_stock' ? 'EN STOCK'
+        : stockCard.product.stock_status === 'reorder_level' ? 'À RÉAPPROVISIONNER'
+        : 'STOCK CRITIQUE' }}
+    </span>
+  </div>
+</div>
+
+
+    <!-- Section Produit -->
+    <div class="p-4 border-bottom">
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-box-seam fs-4 text-primary me-2"></i>
+       
+      </div>
+      
+      <div class="row">
+        <div class="col-md-6">
+          <table class="table table-sm table-borderless">
+            <tbody>
+              <tr>
+  <td class="text-muted" style="width: 40%">Référence :</td>
+  <td class="fw-semibold fs-5 text-dark">{{ stockCard.product.sku }}</td>
+</tr>
+
+              <tr>
+                <td class="text-muted">Désignation:</td>
+                <td class="fw-semibold">{{ stockCard.product.name }}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Catégorie:</td>
+                <td class="fw-semibold">{{ stockCard.product.category_detail.nom }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col-md-6">
+          <table class="table table-sm table-borderless">
+            <tbody>
+              <tr>
+                <td class="text-muted" style="width: 40%">Prix unitaire:</td>
+                <td class="fw-semibold">{{ stockCard.product.unit_price | currency }}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Stock actuel:</td>
+                <td class="fw-semibold">{{ stockCard.product.stock_quantity }}</td>
+              </tr>
+              <tr>
+                <td class="text-muted">Seuil d'alerte:</td>
+                <td class="fw-semibold">{{ stockCard.product.reorder_threshold }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Mouvements -->
+    <div class="p-4 border-bottom">
+      <div class="d-flex align-items-center mb-3">
+        <i class="bi bi-list-task fs-4 text-primary me-2"></i>
+      </div>
+      <div class="table-responsive rounded border">
+  <table class="table mb-0">
+    <thead>
+      <tr class="table-primary text-center align-middle">
+        <th>Date</th>
+        <th class="border-end">Libellé</th>
+        <th colspan="3" class="border-end">Entrées</th>
+        <th colspan="3" class="border-end">Sorties</th>
+        <th class="border-start">Stock final</th>
+      </tr>
+      <tr class="table-light text-center align-middle">
+        <th></th>
+        <th class="border-end"></th>
+        <th>Quantité</th>
+        <th>Prix unitaire</th>
+        <th class="border-end">Valeur</th>
+        <th>Quantité</th>
+        <th>Prix unitaire</th>
+        <th class="border-end">Valeur</th>
+        <th class="border-start">Quantité</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of stockCard.movements" class="align-middle text-center">
+        <td>{{ m.date | date:'short' }}</td>
+        <td class="fw-semibold border-end">
+          <span class="badge" [ngClass]="{
+            'bg-success text-white': m.entry_quantity,
+            'bg-danger text-white': m.exit_quantity,
+            'bg-secondary text-white': !m.entry_quantity && !m.exit_quantity
+          }">
+            {{ m.label }}
+          </span>
+        </td>
+
+        <!-- Entrées -->
+        <td>{{ m.entry_quantity || '-' }}</td>
+        <td>{{ m.entry_unit_price ? (m.entry_unit_price | currency) : '-' }}</td>
+        <td class="border-end">{{ m.entry_value ? (m.entry_value | currency) : '-' }}</td>
+
+        <!-- Sorties -->
+        <td>{{ m.exit_quantity || '-' }}</td>
+        <td>{{ m.exit_unit_price ? (m.exit_unit_price | currency) : '-' }}</td>
+        <td class="border-end">{{ m.exit_value ? (m.exit_value | currency) : '-' }}</td>
+
+        <!-- Stock final -->
+        <td class="fw-bold border-start">{{ m.stock_final }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+    </div>
+
+    <!-- Bandeau de synthèse -->
+    <div class="p-3 bg-light rounded-bottom">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <div class="d-flex align-items-center">
+            <i class="bi bi-info-circle fs-5 text-primary me-2"></i>
+            <div>
+              <div class="small text-muted">Dernière mise à jour</div>
+              <div class="fw-semibold"></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 text-end">
+          <div class="d-inline-block bg-white p-2 rounded border">
+            <span class="me-2 fw-semibold">Valeur du stock:</span>
+            <span class="fs-5 fw-bold text-primary">{{ stockCard.stock_summary.stock_final_value | currency }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

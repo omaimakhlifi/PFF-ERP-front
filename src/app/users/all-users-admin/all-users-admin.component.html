@@ -1,0 +1,122 @@
+<!-- 🔁 Loading -->
+@if (isLoading) {
+  <p>Chargement en cours...</p>
+}
+
+@if (!isLoading && errorMessage) {
+  <p class="text-danger">{{ errorMessage }}</p>
+}
+
+@if (!isLoading && !errorMessage && users.length > 0) {
+  <div class="col-xl-12">
+    <app-card cardTitle="Utilisateurs" [options]="false" blockClass="table-border-style">
+      
+      <!-- 🔎 Zone de filtres et recherche alignée -->
+      <div class="mb-4 d-flex justify-content-between align-items-center flex-wrap gap-2">
+        
+        <div class="d-flex gap-2 flex-wrap">
+          
+          <!-- 🔽 Entreprise (uniquement visible pour le super admin) -->
+          @if (isSuperAdmin) {
+            <div class="form-group mb-0">
+              <select class="form-select shadow-sm" [(ngModel)]="selectedEntreprise" (change)="loadUsersWithFilters()">
+                <option value="">Entreprise</option>
+                @for (entreprise of entreprises; track entreprise.id) {
+                  <option [value]="entreprise.id">{{ entreprise.nom }}</option>
+                }
+              </select>
+            </div>
+          }
+
+          <!-- 🔽 Rôle -->
+          <div class="form-group mb-0">
+            <select class="form-select shadow-sm" [(ngModel)]="selectedRole" (change)="loadUsersWithFilters()">
+              <option value="">Rôle</option>
+              @for (role of roles; track role) {
+                <option [value]="role">{{ role }}</option>
+              }
+            </select>
+          </div>
+
+          <!-- 🔽 Statut -->
+          <div class="form-group mb-0">
+            <select class="form-select shadow-sm" [(ngModel)]="selectedStatus" (change)="loadUsersWithFilters()">
+              <option value="">Statut</option>
+              <option value="ACTIVE">Actif</option>
+              <option value="INACTIVE">Inactif</option>
+              <option value="BLOCKED">Bloqué</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary shadow-sm" (click)="openAddUserModal()">Ajouter</button>
+      </div>
+
+      <!-- 📝 Table utilisateurs -->
+      <div class="table-responsive">
+        <table class="table table-styling">
+          <thead>
+            <tr class="table-primary">
+              <th>#</th>
+              <th>Nom d'utilisateur</th>
+              <th>Email</th>
+              <th>Statut</th>
+              <th>Rôle</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id; let i = $index) {
+              <tr>
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ user.username }}</td>
+                <td>{{ user.email }}</td>
+                <td>
+                  <button
+                    class="d-flex flex-wrap gap-3"
+                    [ngClass]="user.status === 'ACTIVE' ? 'btn btn-light-success' : 'btn btn-light-warning'"
+                    (click)="toggleUserStatus(user)"
+                    style="min-width: 100px;"
+                  >
+                    {{ user.status === 'ACTIVE' ? 'Actif' : 'Inactif' }}
+                  </button>
+                </td>
+                <td>{{ user.role }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-card>
+  </div>
+}
+
+<!-- 😶 Aucun utilisateur -->
+@if (!isLoading && !errorMessage && users.length === 0) {
+  <p>Aucun utilisateur trouvé.</p>
+}
+
+<!-- Modal pour ajouter un utilisateur -->
+@if (showAddUserModal) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        
+        <!-- Header avec bouton fermer -->
+        <div class="modal-header d-flex justify-content-end p-2 pb-0 mb-0">
+          <button type="button" class="close" (click)="closeAddUserModal()" aria-label="Close" style="font-size: 2.5rem; background: none; border: none;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <app-user-create
+            (userAdded)="onUserAdded($event)"
+            (cancel)="closeAddUserModal()">
+          </app-user-create>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <div class="modal-backdrop fade show"></div>
+}

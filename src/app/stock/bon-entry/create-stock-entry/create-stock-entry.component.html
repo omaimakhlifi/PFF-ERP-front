@@ -1,0 +1,100 @@
+<form [formGroup]="bonForm" (ngSubmit)="onSubmit()">
+  <!-- 🧾 Informations générales du bon -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <label class="form-label">N° Bon</label>
+      <input type="text" class="form-control" formControlName="numero" placeholder="Ex : BON-2025-001" required>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Fournisseur</label>
+      <select class="form-select" formControlName="fournisseur" [compareWith]="compareById" required>
+        <option [ngValue]="null">Sélectionner un fournisseur...</option>
+        <option *ngFor="let f of fournisseursList" [ngValue]="f">{{ f.nom }}</option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">Commande associée</label>
+      <select class="form-select" formControlName="commande" [compareWith]="compareById">
+        <option [ngValue]="null">Sélectionner une commande...</option>
+        <option *ngFor="let commande of commandesFournisseur" [ngValue]="commande">
+          {{ commande.numero }} - {{ commande.date_commande | date }}
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-4">
+      <label class="form-label">N° Facture</label>
+      <input type="text" class="form-control" formControlName="facture" placeholder="Réf. facture" required>
+    </div>
+  </div>
+
+  <!-- 📦 Lignes de produits -->
+  <div class="card shadow-sm p-3">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="text-primary mb-0">
+        <i class="fas fa-boxes me-2"></i>Produits reçus
+      </h5>
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addLigne()">
+        <i class="fas fa-plus me-1"></i> Ajouter
+      </button>
+    </div>
+
+    <div class="table-responsive">
+      <table class="table align-middle table-bordered mb-0">
+        <thead class="table-light">
+          <tr>
+            <th>Produit</th>
+            <th>Quantité</th>
+            <th>TVA (%)</th>
+            <th>Prix (DT)</th>
+            <th>Remarque</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody formArrayName="lignes">
+          <tr *ngFor="let ligne of lignes.controls; let i = index" [formGroupName]="i">
+            <td>
+              <select class="form-select" formControlName="produit_id" [compareWith]="compareById" required>
+                <option [ngValue]="null">Sélectionner un produit...</option>
+                <option *ngFor="let p of produitsList" [ngValue]="p">{{ p.name }}</option>
+              </select>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="quantite" min="1" required>
+            </td>
+            <td>
+              <input type="number" class="form-control" formControlName="vat_rate" min="0" required>
+            </td>
+            <td class="d-flex align-items-center">
+              <input type="number" class="form-control" formControlName="unit_price" min="0" required>
+              <span class="ms-1">DT</span>
+            </td>
+            <td>
+              <input type="text" class="form-control" formControlName="remarque" placeholder="Facultatif">
+            </td>
+            <td class="text-center">
+              <button type="button" class="btn btn-sm btn-danger" (click)="removeLigne(i)" [disabled]="lignes.length <= 1">
+                <i class="fas fa-trash-alt"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="lignes.length === 0" class="text-center py-4 text-muted">
+      <i class="fas fa-box-open fa-2x"></i>
+      <p class="mt-2">Aucun produit ajouté</p>
+    </div>
+  </div>
+
+  <!-- 🎯 Boutons d'action -->
+  <div class="d-flex justify-content-end gap-2 mt-4">
+    <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+      {{ isLoading ? 'Enregistrement...' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

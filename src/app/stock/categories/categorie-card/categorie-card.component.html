@@ -1,0 +1,57 @@
+<div
+  class="card p-3 shadow-sm mb-3"
+  (click)="onClickAsParent()"
+  [ngClass]="{ 'sub': level > 0 }"
+  [style.marginLeft.px]="level * 20"
+>
+  <div class="d-flex justify-content-between align-items-start">
+    <!-- Actions modifier / supprimer -->
+
+    <div>
+      <h6 class="mb-1 d-flex align-items-center">
+        <span *ngIf="level > 0" class="badge bg-secondary me-2">Sous</span>
+        {{ categorie.nom }}
+      </h6>
+      <p class="text-muted small mb-2">{{ categorie.description || '—' }}</p>
+    </div>
+    <div class="mt-2 d-flex gap-2 justify-content-end">
+  <button
+    class="btn btn-outline-primary btn-sm"
+    title="Modifier"
+    (click)="onEdit($event)"
+  >
+    <i class="fas fa-pen"></i>
+  </button>
+  <button
+    class="btn btn-outline-danger btn-sm"
+    title="Supprimer"
+    (click)="onDelete($event)"
+  >
+    <i class="fas fa-trash"></i>
+  </button>
+  <button
+      *ngIf="categorie.sous_categories?.length"
+      (click)="toggle()"
+      class="btn btn-sm btn-outline-secondary"
+    >
+      {{ expanded ? '▲' : '▼' }}
+    </button>
+</div>
+
+
+    
+  </div>
+</div>
+
+<!-- Enfants -->
+<div *ngIf="expanded && categorie.sous_categories?.length" class="sous-categorie-zone">
+  <app-categorie-card
+    *ngFor="let child of categorie.sous_categories; trackBy: trackById"
+    [categorie]="child"
+   [level]="0"
+    (deleteCategorie)="deleteCategorie.emit($event)"
+
+
+    (editCategorie)="editCategorie.emit($event)"
+  />
+</div>

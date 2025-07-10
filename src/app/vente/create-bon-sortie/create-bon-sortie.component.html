@@ -1,0 +1,99 @@
+<form [formGroup]="bonForm" (ngSubmit)="onSubmit()" class="form-container">
+
+  <!-- Informations générales -->
+  <div class="form-section card mb-4">
+    <div class="card-header bg-light">
+      <h5 class="section-title mb-0">
+        <i class="fas fa-file-alt me-2"></i>Informations du bon de sortie
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+
+        <!-- Numéro du bon -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">N° Bon de sortie <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="numero" placeholder="Ex: BS-2025-001">
+          <div *ngIf="bonForm.get('numero')?.touched && bonForm.get('numero')?.invalid" class="text-danger small mt-1">
+            Le numéro est obligatoire.
+          </div>
+        </div>
+
+        <!-- Sélection de la commande confirmée -->
+        <div class="col-md-6">
+          <label class="form-label fw-semibold">Commande liée <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="commande" [compareWith]="compareById">
+            <option [ngValue]="null" disabled selected>-- Sélectionner une commande confirmée --</option>
+            <option *ngFor="let cmd of commandesClient" [ngValue]="cmd">
+              {{ cmd.ref }} - {{ cmd.client_name }}
+            </option>
+          </select>
+          <div *ngIf="bonForm.get('commande')?.touched && bonForm.get('commande')?.invalid" class="text-danger small mt-1">
+            La sélection d'une commande est obligatoire.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<!-- Lignes générées et modifiables -->
+<div *ngIf="bonLignes.length > 0" class="card mt-4">
+  <div class="card-header bg-light d-flex justify-content-between align-items-center">
+    <h5 class="section-title mb-0">
+      <i class="fas fa-list me-2"></i>Lignes du bon de sortie
+    </h5>
+    <span class="badge bg-primary">{{ bonLignes.length }} article(s)</span>
+  </div>
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-bordered m-0 align-middle">
+        <thead class="table-light">
+          <tr>
+            <th class="w-40">Produit</th>
+            <th class="text-center">Quantité</th>
+            <th class="text-center">Prix unitaire</th>
+            <th class="text-center">TVA</th>
+            <th class="text-end">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let ligne of bonLignes; let i = index">
+            <td>{{ ligne.product?.name || ligne.product_name }}</td>
+
+            <!-- Quantité modifiable -->
+            <td class="text-center" style="width: 120px;">
+              <input type="number" class="form-control form-control-sm text-center"
+                    [(ngModel)]="bonLignes[i].quantity"
+                    min="1" step="1">
+            </td>
+
+            <!-- Prix modifiable -->
+            <td class="text-center" style="width: 140px;">
+              <input type="number" class="form-control form-control-sm text-center"
+                    [(ngModel)]="bonLignes[i].price"
+                    min="0" step="0.01">
+            </td>
+            
+            <!-- TVA modifiable -->
+            <td class="text-center" style="width: 100px;">
+              <input type="number" class="form-control form-control-sm text-center"
+                    [(ngModel)]="bonLignes[i].tva"
+                    min="0" step="0.01">
+            </td>
+
+            <!-- Sous-total calculé -->
+            <td class="text-end fw-semibold">{{ bonLignes[i].subtotal | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Bouton de validation -->
+<div *ngIf="bonLignes.length > 0" class="d-flex justify-content-end gap-2 mt-4">
+  <button type="button" class="btn btn-success" (click)="onValidate()" [disabled]="isLoading">
+    <i class="fas fa-check-circle me-2"></i> {{ isLoading ? 'Validation en cours...' : 'Valider le bon de sortie' }}
+  </button>
+</div>

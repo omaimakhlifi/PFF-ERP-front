@@ -1,0 +1,173 @@
+<!-- product-form.component.html -->
+<form [formGroup]="productForm" (ngSubmit)="onSubmit()" class="needs-validation" novalidate>
+  <div class="row g-3">
+    <!-- Première colonne -->
+    <div class="col-md-6">
+      <!-- SKU -->
+      <div class="mb-3">
+        <label for="sku" class="form-label">SKU *</label>
+        <input type="text" 
+               class="form-control" 
+               id="sku" 
+               placeholder="PROD-001"
+               formControlName="sku"
+               [ngClass]="{'is-invalid': productForm.get('sku')?.invalid && productForm.get('sku')?.touched}">
+        <div class="invalid-feedback">
+          <span *ngIf="productForm.get('sku')?.hasError('required')">Ce champ est obligatoire</span>
+          <span *ngIf="productForm.get('sku')?.hasError('minlength')">Minimum 3 caractères</span>
+        </div>
+      </div>
+
+      <!-- Nom -->
+      <div class="mb-3">
+        <label for="name" class="form-label">Nom du produit *</label>
+        <input type="text" 
+               class="form-control" 
+               id="name" 
+               placeholder="Nom complet du produit"
+               formControlName="name"
+               [ngClass]="{'is-invalid': productForm.get('name')?.invalid && productForm.get('name')?.touched}">
+        <div class="invalid-feedback">
+          Ce champ est obligatoire
+        </div>
+      </div>
+
+      <!-- Catégorie -->
+      <div class="mb-3">
+        <label for="category" class="form-label">Catégorie *</label>
+        <select class="form-select" 
+                id="category" 
+                formControlName="category"
+                [ngClass]="{'is-invalid': productForm.get('category')?.invalid && productForm.get('category')?.touched}">
+          <option [ngValue]="null" disabled>Sélectionnez une catégorie</option>
+          <option *ngFor="let c of categories$ | async" 
+                  [ngValue]="c.id">
+            {{ c.nom }}
+          </option>
+        </select>
+        <div class="invalid-feedback">
+          Veuillez sélectionner une catégorie
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" 
+                  id="description" 
+                  rows="3"
+                  placeholder="Description détaillée du produit..."
+                  formControlName="description"></textarea>
+      </div>
+    </div>
+
+    <!-- Deuxième colonne -->
+    <div class="col-md-6">
+      <!-- Prix unitaire -->
+      <div class="mb-3">
+        <label for="unit_price" class="form-label">Prix unitaire (€) *</label>
+        <div class="input-group">
+          <input type="number" 
+                 class="form-control" 
+                 id="unit_price" 
+                 step="0.01"
+                 min="0"
+                 placeholder="0.00"
+                 formControlName="unit_price"
+                 [ngClass]="{'is-invalid': productForm.get('unit_price')?.invalid && productForm.get('unit_price')?.touched}">
+          <span class="input-group-text">€</span>
+        </div>
+        <div class="invalid-feedback">
+          Prix invalide (doit être positif)
+        </div>
+      </div>
+
+      <!-- Prix d'achat -->
+      <div class="mb-3">
+        <label for="purchase_price" class="form-label">Prix d'achat (€)</label>
+        <div class="input-group">
+          <input type="number" 
+                 class="form-control" 
+                 id="purchase_price" 
+                 step="0.01"
+                 min="0"
+                 placeholder="0.00"
+                 formControlName="purchase_price">
+          <span class="input-group-text">€</span>
+        </div>
+      </div>
+
+      <!-- Taux de TVA -->
+      <div class="mb-3">
+        <label for="vat_rate" class="form-label">TVA (%) *</label>
+        <div class="input-group">
+          <input type="number" 
+                 class="form-control" 
+                 id="vat_rate" 
+                 min="0"
+                 max="100"
+                 placeholder="20"
+                 formControlName="vat_rate"
+                 [ngClass]="{'is-invalid': productForm.get('vat_rate')?.invalid && productForm.get('vat_rate')?.touched}">
+          <span class="input-group-text">%</span>
+        </div>
+        <div class="invalid-feedback">
+          Doit être entre 0 et 100%
+        </div>
+      </div>
+
+      <!-- Stock initial -->
+      <div class="mb-3">
+        <label for="initial_stock" class="form-label">Stock initial *</label>
+        <input type="number" 
+               class="form-control" 
+               id="initial_stock" 
+               min="0"
+               placeholder="100"
+               formControlName="initial_stock"
+               [ngClass]="{'is-invalid': productForm.get('initial_stock')?.invalid && productForm.get('initial_stock')?.touched}">
+        <div class="invalid-feedback">
+          Quantité invalide
+        </div>
+      </div>
+
+      <!-- Seuil critique -->
+      <div class="mb-3">
+        <label for="critical_threshold" class="form-label">Seuil critique *</label>
+        <input type="number" 
+               class="form-control" 
+               id="critical_threshold" 
+               min="0"
+               placeholder="5"
+               formControlName="critical_threshold"
+               [ngClass]="{'is-invalid': productForm.get('critical_threshold')?.invalid && productForm.get('critical_threshold')?.touched}">
+        <small class="text-muted">Niveau d'alerte stock bas</small>
+      </div>
+
+      <!-- Seuil de réapprovisionnement -->
+      <div class="mb-3">
+        <label for="reorder_threshold" class="form-label">Seuil de réapprovisionnement *</label>
+        <input type="number" 
+               class="form-control" 
+               id="reorder_threshold" 
+               min="0"
+               placeholder="10"
+               formControlName="reorder_threshold"
+               [ngClass]="{'is-invalid': productForm.get('reorder_threshold')?.invalid && productForm.get('reorder_threshold')?.touched}">
+        <small class="text-muted">Niveau pour commander de nouveaux produits</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Boutons -->
+  <div class="d-flex justify-content-end gap-3 mt-4">
+    <button type="button" class="btn btn-outline-secondary" (click)="onCancel()">
+      <i class="fas fa-times me-2"></i>Annuler
+    </button>
+    <button type="submit" class="btn btn-primary"[disabled]="productForm.invalid || isLoading">
+      <i class="fas fa-save me-2"></i>
+      <span *ngIf="!isLoading">Enregistrer</span>
+      <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status"></span>
+    </button>
+  </div>
+</form>

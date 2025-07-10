@@ -1,0 +1,31 @@
+.kpi-section .container-sm {
+  display: flex;
+  flex-wrap: nowrap; // pas de retour à la ligne !
+  width: 100%;
+  max-width: none;
+  padding: 0 1rem;
+  gap: 1rem; // espace uniforme entre les cards
+  overflow-x: auto; // permet le scroll horizontal sur mobile
+}
+
+.kpi-section .kpi-card {
+  flex: 1 1 0; // chaque card prend une part égale de l'espace
+  min-width: 0; // permet aux cards de se réduire si nécessaire
+}
+.bg-kpi-blue {
+  background: linear-gradient(135deg, #3b82f6, #2563eb); // Bleu
+}
+
+.bg-kpi-green {
+  background: linear-gradient(135deg, #10b981, #059669); // Vert
+}
+
+.bg-kpi-orange {
+  background: linear-gradient(135deg, #f97316, #ea580c); // Orange
+}
+
+.bg-kpi-red {
+  background: linear-gradient(135deg, #ef4444, #dc2626); // Rouge
+}
+
+

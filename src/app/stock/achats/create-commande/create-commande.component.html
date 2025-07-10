@@ -1,0 +1,113 @@
+<form [formGroup]="commandeForm" (ngSubmit)="onSubmit()" class="form-container">
+  <!-- Informations générales -->
+  <div class="form-section card mb-4">
+    <div class="card-header bg-light">
+      <h5 class="section-title mb-0">
+        <i class="fas fa-file-alt me-2"></i>Informations générales
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">N° Bon <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" formControlName="numero" placeholder="Ex : BON-2025-001">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Fournisseur <span class="text-danger">*</span></label>
+          <select class="form-select" formControlName="fournisseur" >
+            <option value="">-- Choisir un fournisseur--</option>
+
+            <option *ngFor="let f of fournisseursList" [ngValue]="f">{{ f.nom }}</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Date commande</label>
+          <input type="date" class="form-control" formControlName="date_commande">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Date livraison</label>
+          <input type="date" class="form-control" formControlName="date_livraison">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label fw-semibold">Statut</label>
+          <select class="form-select" formControlName="statut">
+            <option value="">-- Sélectionner un statut --</option>
+            <option value="brouillon">Brouillon</option>
+            <option value="envoyée">Envoyée</option>
+            <option value="réceptionnée">Réceptionnée</option>
+            <option value="validée">Validée</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Produits -->
+  <div class="form-section card mb-4">
+    <div class="card-header bg-light d-flex justify-content-between align-items-center">
+      <h5 class="section-title mb-0">
+        <i class="fas fa-boxes me-2"></i>Produits commandés
+      </h5>
+      <button type="button" class="btn btn-primary btn-sm" (click)="addLigne()">
+        <i class="fas fa-plus me-1"></i> Ajouter produit
+      </button>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th width="30%">Produit <span class="text-danger">*</span></th>
+              <th width="15%">Quantité <span class="text-danger">*</span></th>
+              <th width="15%">Prix unitaire (DT) <span class="text-danger">*</span></th>
+              <th width="5%"></th>
+            </tr>
+          </thead>
+          <tbody formArrayName="lignes">
+            <tr *ngFor="let ligne of lignes.controls; let i = index" [formGroupName]="i" class="align-middle">
+              <td>
+                <select class="form-select" formControlName="produit_id" [compareWith]="compareById">
+                  <option [ngValue]="null" disabled selected>Choisir un produit</option>
+                  <option *ngFor="let p of produitsList" [ngValue]="p">{{ p.name }}</option>
+                </select>
+              </td>
+              <td>
+                <input type="number" class="form-control" formControlName="quantite" min="1">
+              </td>
+              <td>
+                <div class="input-group">
+                  <input type="number" class="form-control" formControlName="prix_achat" min="0" step="0.01">
+                  <span class="input-group-text">DT</span>
+                </div>
+              </td>
+              <td class="text-center">
+                <button type="button" class="btn btn-sm btn-outline-danger"
+                        (click)="removeLigne(i)"
+                        [disabled]="lignes.length <= 1"
+                        title="Supprimer cette ligne">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div *ngIf="lignes.length === 0" class="empty-state text-center py-4">
+          <i class="fas fa-box-open fa-2x text-muted mb-2"></i>
+          <p class="text-muted">Aucun produit ajouté</p>
+          <button type="button" class="btn btn-sm btn-outline-primary" (click)="addLigne()">
+            <i class="fas fa-plus me-1"></i> Ajouter un produit
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎯 Boutons d'action -->
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <button type="button" class="btn btn-light-secondary" (click)="onCancel()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="isLoading">
+      {{ isLoading ? 'Enregistrement...' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

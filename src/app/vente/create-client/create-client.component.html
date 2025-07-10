@@ -1,0 +1,48 @@
+
+<form [formGroup]="clientForm" (ngSubmit)="onSubmit()">
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <label class="form-label">Nom du client</label>
+      <input type="text" class="form-control" formControlName="name" placeholder="Ex : Société ABC">
+      <div *ngIf="clientForm.get('name')?.invalid && clientForm.get('name')?.touched" class="text-danger small">
+        Nom du client requis.
+      </div>
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Adresse</label>
+      <input type="text" class="form-control" formControlName="address" placeholder="Ex : 12 Rue des Lilas, Tunis">
+      <div *ngIf="clientForm.get('address')?.invalid && clientForm.get('address')?.touched" class="text-danger small">
+        Adresse requise.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row mb-3">
+    
+
+    <div class="col-md-6">
+      <label class="form-label">Phone</label>
+      <input type="text" class="form-control" formControlName="phone" placeholder="Ex : +216 20 123 456">
+      <div *ngIf="clientForm.get('phone')?.invalid && clientForm.get('phone')?.touched" class="text-danger small">
+        Téléphone requis.
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" formControlName="email" placeholder="Ex : contact@client.com">
+      <div *ngIf="clientForm.get('email')?.invalid && clientForm.get('email')?.touched" class="text-danger small">
+        Email valide requis.
+      </div>
+    </div>
+  </div>
+
+  <!-- 🎯 Boutons d'action -->
+  <div class="d-flex justify-content-end gap-2 mt-3">
+    <button type="button" class="btn btn-light-secondary" (click)="onCancel()">Annuler</button>
+    <button type="submit" class="btn btn-primary" [disabled]="isLoading || clientForm.invalid">
+      {{ isLoading ? 'Enregistrement...' : (clientToEdit ? 'Modifier' : 'Enregistrer') }}
+    </button>
+  </div>
+</form>

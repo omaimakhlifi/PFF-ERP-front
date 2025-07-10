@@ -1,0 +1,135 @@
+<div class="card border-0 mb-4 rounded-4 overflow-hidden">
+  <!-- 🎯 EN-TÊTE AVEC GRADIENT PROFESSIONNEL -->
+  <div class="card-header bg-primary-soft d-flex justify-content-between align-items-center rounded-top-4 px-4 py-3 border-0">
+    <div class="d-flex align-items-center">
+      <i class="fas fa-file-invoice me-3 fs-4 text-dark"></i>
+      <h5 class="mb-0 text-dark">Bon de Commande</h5>
+      <span class="ms-5 badge bg-primary-soft text-primary fw-bold">{{ commande.numero }}</span>
+    </div>
+
+    <!-- ✅ Boutons d'action avec effet hover -->
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-light-primary" (click)="downloadPDF()" title="Télécharger PDF">
+        <i class="fas fa-download"></i>
+        <span class="d-none d-sm-inline ms-1">PDF</span>
+      </button>
+      <button class="btn btn-sm btn-light-primary" (click)="sendPDFByEmail()" title="Envoyer par email">
+        <i class="fas fa-paper-plane"></i>
+        <span class="d-none d-sm-inline ms-1">Email</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body p-4 bg-soft-light">
+    <!-- 📦 Section Fournisseur avec icône -->
+    <div class="mb-5">
+      <div class="d-flex align-items-center mb-3">
+        <i class="fas fa-truck me-2 text-primary"></i>
+        <h6 class="text-uppercase text-primary mb-0 fw-semibold">Fournisseur</h6>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Nom</label>
+          <div class="fw-medium text-dark">{{ commande.fournisseur_nom }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Matricule</label>
+          <div class="fw-medium text-dark">{{ commande.fournisseur_matricule_fiscale }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Email</label>
+          <div class="fw-medium text-dark">
+            <a href="mailto:{{ commande.fournisseur_email }}" class="text-decoration-none">{{ commande.fournisseur_email }}</a>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Téléphone</label>
+          <div class="fw-medium text-dark">
+            <a href="tel:{{ commande.fournisseur_telephone }}" class="text-decoration-none">{{ commande.fournisseur_telephone }}</a>
+          </div>
+        </div>
+        <div class="col-md-8">
+          <label class="form-label text-muted small">Adresse</label>
+          <div class="fw-medium text-dark">{{ commande.fournisseur_adresse }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Séparateur stylisé -->
+    <div class="border-top border-2 border-dashed my-4 opacity-25"></div>
+
+    <!-- 📝 Section Détails avec icône -->
+    <div class="mb-5">
+      <div class="d-flex align-items-center mb-3">
+        <i class="fas fa-info-circle me-2 text-primary"></i>
+        <h6 class="text-uppercase text-primary mb-0 fw-semibold">Détails de la Commande</h6>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Date de commande</label>
+          <div class="fw-medium text-dark">{{ commande.date_commande | date:'longDate' }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">Date de livraison</label>
+          <div class="fw-medium text-dark">{{ commande.date_livraison | date:'longDate' }}</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label text-muted small">État</label>
+          <div>
+            <span class="badge bg-primary-soft text-primary fw-medium py-2 px-3 rounded-pill">
+              {{ commande.statut }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Séparateur stylisé -->
+    <div class="border-top border-2 border-dashed my-4 opacity-25"></div>
+
+    <!-- 📦 Section Produits avec icône -->
+    <div class="mb-4">
+      <div class="d-flex align-items-center mb-3">
+        <i class="fas fa-boxes me-2 text-primary"></i>
+        <h6 class="text-uppercase text-primary mb-0 fw-semibold">Produits Commandés</h6>
+      </div>
+      
+      <div class="table-responsive rounded-3 border">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th class="ps-4 fw-semibold text-muted">Produit</th>
+              <th class="text-center fw-semibold text-muted">Quantité</th>
+              <th class="text-end fw-semibold text-muted">Prix unitaire (DT)</th>
+              <th class="text-end pe-4 fw-semibold text-muted">Total (DT)</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ligne of commande.lignes; track ligne.id) {
+              <tr>
+                <td class="ps-4">{{ ligne.produit_nom }}</td>
+                <td class="text-center">{{ ligne.quantite }}</td>
+                <td class="text-end">{{ ligne.prix_achat | number:'1.2-2' }}</td>
+                <td class="text-end fw-medium pe-4">{{ ligne.montant_total | number:'1.2-2' }}</td>
+              </tr>
+            }
+          </tbody>
+          <tfoot class="bg-light">
+            <tr>
+              <td colspan="3" class="text-end fw-bold ps-4">Montant Total</td>
+              <td class="text-end fw-bold text-success pe-4">{{ commande.total_commande | number:'1.2-2' }} DT</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- 🔙 Bouton de retour avec espacement amélioré -->
+    <div class="d-flex justify-content-between mt-5 pt-3 border-top">
+      
+      <button class="btn btn-outline-secondary rounded-pill px-4" (click)="goBack()">
+        <i class="fas fa-arrow-left me-2"></i> Retour à la liste
+      </button>
+    </div>
+  </div>
+</div>

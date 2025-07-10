@@ -1,0 +1,129 @@
+@if (isLoading) {
+  <p>Chargement des bons d’entrée...</p>
+}
+
+@if (!isLoading && errorMessage) {
+  <p class="text-danger">{{ errorMessage }}</p>
+}
+
+@if (!isLoading && !errorMessage ) {
+<div class="col-xl-12">
+    <app-card cardTitle="Liste des commandes" [options]="false" blockClass="table-border-style">
+    <div class="row mb-3 g-3 align-items-end">
+
+    
+    <div class="d-flex flex-wrap align-items-end gap-2 mb-4">
+
+    <!-- 🔍 Barre de recherche qui prend tout l'espace dispo -->
+    <div class="flex-grow-1 position-relative">
+      
+      <div class="input-group input-group-sm shadow-sm">
+        <span class="input-group-text bg-white border-end-0">
+          <i class="fas fa-search text-secondary"></i>
+        </span>
+        <input type="text"
+              class="form-control border-start-0"
+              placeholder="Produit ou N° commande"
+              [(ngModel)]="filters.search"
+              (ngModelChange)="applyFilters($event, 'search')">
+      </div>
+    </div>
+
+    <!-- ✅ Statut -->
+    <div class="flex-shrink-0">
+      <label class="form-label fw-semibold text-muted mb-1 d-flex align-items-center">
+        <i class="fas fa-info-circle me-2"></i> Statut
+      </label>
+      <select class="form-select form-select-sm shadow-sm"
+              [(ngModel)]="filters.statut"
+              (ngModelChange)="applyFilters($event, 'statut')">
+        <option value="">Tous</option>
+        <option value="brouillon">Brouillon</option>
+        <option value="envoyée">Envoyée</option>
+        <option value="réceptionnée">Réceptionnée</option>
+        <option value="validée">Validée</option>
+      </select>
+    </div>
+
+    <!-- ➕ Bouton Ajouter -->
+    <div class="flex-shrink-0 d-flex align-items-end">
+      <button type="button" class="btn btn-sm btn-primary shadow-sm px-4"
+              (click)="openAddCommandeModal()">
+        <i class="fas fa-plus me-1"></i> Ajouter
+      </button>
+    </div>
+    </div>
+  </div>
+      <!-- 📋 Tableau -->
+      <div class="table-responsive">
+        <table class="table table-styling">
+          <thead>
+            <tr class="table-primary">
+              <th>ID</th>
+              <th>N° Commande</th>
+              <th>Fournisseur</th>
+              <th>Date commande</th>
+              <th>Date livraison </th>
+              <th>Statut</th>
+              
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (commande of filteredCommandes; track commande.id; let i = $index) {
+              <tr>
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ commande.numero }}</td>
+                <td>{{ commande.fournisseur_nom }}</td>
+                
+                <td>{{ commande.date_commande | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ commande.date_livraison | date: 'dd/MM/yyyy' }}</td>
+                <td>{{commande.statut}}</td>
+                
+                <td>
+                  <button class="btn btn-light-info btn-sm me-1" (click)="viewCommandeDetail(commande.id)">
+                    <i class="fas fa-list"></i>
+                  </button>
+                  <button class="btn btn-light-warning btn-sm me-1" (click)="onEditCommande(commande)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-light-danger btn-sm" (click)="onDeleteCommande(commande)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-card>
+</div>
+}
+
+@if (!isLoading && !errorMessage && commandes.length === 0) {
+  <p>Aucun commande  trouvé.</p>
+}
+
+<!-- Modal pour créer un bon d’entrée -->
+@if (showAddCommandeModal) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header d-flex justify-content-end p-2 pb-0 mb-0">
+          <button type="button" class="close" (click)="closeAddCommandeModal()" aria-label="Close"
+                  style="font-size: 2.5rem; background: none; border: none;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <app-create-commande
+            [commandeToEdit]="commandeBeingEdited"
+            (commandeSaved)="onCommandeSaved()"
+            (cancel)="closeAddCommandeModal()">
+          </app-create-commande>
+        </div>
+      </div>
+    </div>
+  </div>
+}

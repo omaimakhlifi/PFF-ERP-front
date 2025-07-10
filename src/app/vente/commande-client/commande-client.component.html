@@ -1,0 +1,84 @@
+@if (isLoading) {
+  <p>Chargement des commandes clients...</p>
+}
+
+@if (!isLoading && errorMessage) {
+  <p class="text-danger">{{ errorMessage }}</p>
+}
+
+@if (!isLoading && !errorMessage) {
+  <div class="col-xl-12">
+    <app-card cardTitle="Liste des commandes clients" [options]="false" blockClass="table-border-style">
+    <div class="d-flex justify-content-end mb-4">
+  <button type="button" class="btn btn-sm btn-primary px-4" (click)="openAddCommandeModal()">
+    <i class="fas fa-plus me-1"></i> Ajouter
+  </button>
+</div>
+
+      <div class="table-responsive">
+        <table class="table table-styling">
+          <thead>
+            <tr class="table-primary">
+              <th>#</th>
+              <th>N° Commande</th>
+              <th>Client</th>
+              <th>Date commande</th>
+              <th>Statut</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (commande of filteredCommandes; track commande.id; let i = $index) {
+              <tr>
+                <th scope="row">{{ i + 1 }}</th>
+                <td>{{ commande.ref }}</td>
+                <td>{{ commande.client_name }}</td>
+                <td>{{ commande.date | date: 'dd/MM/yyyy' }}</td>
+                <td>{{ commande.status }}</td>
+                <td>
+                  <button class="btn btn-light-info btn-sm me-1" >
+                    <i class="fas fa-list"></i>
+                  </button>
+                  <button class="btn btn-light-warning btn-sm me-1" (click)="onEditCommande(commande)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn btn-light-danger btn-sm" (click)="onDeleteCommande(commande)">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </app-card>
+  </div>
+}
+
+@if (!isLoading && !errorMessage && commandes.length === 0) {
+  <p>Aucune commande client trouvée.</p>
+}
+
+<!-- Modal -->
+@if (showAddCommandeModal) {
+  <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header d-flex justify-content-end p-2 pb-0 mb-0">
+          <button type="button" class="close" (click)="closeAddCommandeModal()" aria-label="Close"
+                  style="font-size: 2.5rem; background: none; border: none;">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <app-create-commande-client
+            [commandeToEdit]="commandeBeingEdited"
+            (commandeSaved)="onCommandeSaved()"
+            (cancel)="closeAddCommandeModal()">
+          </app-create-commande-client>
+        </div>
+      </div>
+    </div>
+  </div>
+}

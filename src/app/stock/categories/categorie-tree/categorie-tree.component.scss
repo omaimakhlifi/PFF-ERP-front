@@ -1,0 +1,82 @@
+/* Styles généraux */
+.main-content {
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 80px;
+}
+
+/* Grille des catégories */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.category-item {
+  transition: transform 0.2s;
+}
+
+.category-item:hover {
+  transform: translateY(-2px);
+}
+
+/* Bouton flottant */
+.floating-action-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.floating-action-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Carte déplaçable */
+.draggable-card {
+  position: fixed;
+  width: 320px;
+  max-width: 90vw;
+  z-index: 1050;
+  bottom: 1rem;
+  right: 1rem;
+  cursor: grab;
+}
+
+.draggable-card.dragging {
+  cursor: grabbing;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.draggable-card .card {
+  border: 1px solid var(--bs-primary);
+}
+
+.draggable-card .cdkDragHandle {
+  cursor: move;
+  padding: 0.75rem 1.25rem;
+}
+
+/* Animation d'apparition */
+.draggable-card {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

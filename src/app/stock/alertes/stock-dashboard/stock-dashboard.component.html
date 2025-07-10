@@ -1,0 +1,13 @@
+<!-- ✅ Toast -->
+<div *ngIf="showToast" class="toast show bg-danger text-white position-fixed top-0 end-0 m-3" style="z-index: 9999;">
+  <div class="toast-header bg-dark text-white">
+    🔔 Alerte de stock
+    <button type="button" class="btn-close btn-close-white ms-auto" (click)="showToast = false"></button>
+  </div>
+  <div class="toast-body">
+    <strong>{{ lastAlert?.product_name }}</strong><br />
+    {{ lastAlert?.message }}<br />
+    Quantité actuelle : {{ lastAlert?.current_stock }}
+  </div>
+</div>
+

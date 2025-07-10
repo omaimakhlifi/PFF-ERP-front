@@ -1,0 +1,177 @@
+// Variables
+$primary-color: #3f51b5;
+$light-gray: #f8f9fa;
+$border-color: #e0e0e0;
+$text-color: #424242;
+$danger-color: #f44336;
+
+.product-table {
+  margin-bottom: 2rem;
+
+  &-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  &-title {
+    color: $primary-color;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  &-container {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  &-content {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+
+    thead {
+      background-color: $light-gray;
+      
+      tr {
+        th {
+          padding: 1rem;
+          text-align: left;
+          font-weight: 600;
+          text-transform: uppercase;
+          font-size: 0.75rem;
+          letter-spacing: 0.5px;
+          color: $text-color;
+          border-bottom: 2px solid $border-color;
+
+          &.product-column-product {
+            width: 30%;
+            padding-left: 1.5rem;
+          }
+
+          &.product-column-quantity {
+            width: 12%;
+          }
+
+          &.product-column-tax {
+            width: 12%;
+          }
+
+          &.product-column-price {
+            width: 15%;
+          }
+
+          &.product-column-actions {
+            width: 60px;
+            text-align: center;
+          }
+        }
+      }
+    }
+
+    tbody {
+      tr {
+        transition: background-color 0.2s ease;
+
+        &:hover {
+          background-color: rgba($primary-color, 0.05) !important;
+        }
+
+        &.even-row {
+          background-color: $light-gray;
+        }
+
+        td {
+          padding: 0.75rem 1rem;
+          border-bottom: 1px solid $border-color;
+
+          &:first-child {
+            padding-left: 1.5rem;
+          }
+
+          .form-select, .form-control {
+            padding: 0.5rem 0.75rem;
+            border-radius: 4px;
+            border: 1px solid $border-color;
+            transition: all 0.2s ease;
+
+            &:focus {
+              border-color: $primary-color;
+              box-shadow: 0 0 0 2px rgba($primary-color, 0.2);
+            }
+          }
+
+          .price-input-group {
+            display: flex;
+            align-items: center;
+
+            .form-control {
+              border-top-right-radius: 0;
+              border-bottom-right-radius: 0;
+              text-align: right;
+            }
+
+            .input-suffix {
+              padding: 0.5rem 0.75rem;
+              background-color: $light-gray;
+              border: 1px solid $border-color;
+              border-left: none;
+              border-top-right-radius: 4px;
+              border-bottom-right-radius: 4px;
+              font-size: 0.875rem;
+            }
+          }
+        }
+
+        .actions-cell {
+          text-align: center;
+
+          .btn-icon {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            padding: 0;
+            border: none;
+            background: transparent;
+            color: $danger-color;
+            transition: all 0.2s ease;
+
+            &:hover:not(:disabled) {
+              background-color: rgba($danger-color, 0.1);
+            }
+
+            &:disabled {
+              opacity: 0.5;
+              cursor: not-allowed;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    padding: 2rem;
+    text-align: center;
+    background-color: $light-gray;
+    color: lighten($text-color, 30%);
+
+    i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      opacity: 0.6;
+    }
+
+    p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+  }
+}
